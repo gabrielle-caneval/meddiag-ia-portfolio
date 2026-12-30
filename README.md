@@ -1,21 +1,47 @@
 # MedDiag IA
 
-Prototype académique de Gabrielle Caneval : interface Next.js/React, API FastAPI et orchestration de modèles Groq avec LangGraph.
+Prototype pédagogique de Gabrielle Caneval. À partir d’une anamnèse, MedDiag IA propose une hypothèse et affiche les passages du récit sur lesquels elle s’appuie. L’interface Next.js/React communique avec une API FastAPI qui orchestre les appels aux modèles avec LangGraph.
+
+## Démonstration vidéo
+
+[![Voir la démonstration de MedDiag IA, de l’anamnèse à l’arbitrage des deux analyses](https://www.gabriellecaneval.fr/images/meddiag-demo.png)](https://www.gabriellecaneval.fr/media/meddiag-demo.mp4)
+
+[**Voir la vidéo · 2 min 05**](https://www.gabriellecaneval.fr/media/meddiag-demo.mp4) · [Sous-titres français](https://www.gabriellecaneval.fr/media/meddiag-demo.fr.vtt) · [Fiche du projet](https://www.gabriellecaneval.fr/#meddiag)
+
+Gabrielle Caneval saisit les symptômes et les deux premiers bilans d’un patient sous identifiant fictif. Le diagnostic de référence et le titre de l’article sont absents de la saisie. La vidéo suit l’extraction des données, les deux analyses en parallèle, l’arbitrage et la vérification des citations. Elle se termine par une relecture simulée et une comparaison avec la publication.
+
+### Résultat observé
+
+L’arbitre a proposé **« Acidocétose diabétique »**. Le diagnostic principal concorde avec celui retenu aux urgences. Les auteurs précisent « sans coma », une distinction que le modèle ne fait pas.
+
+Les deux passages cités reproduisent les bilans saisis. Celui des urgences mentionne notamment une glycémie de 380 mg/dL, des corps cétoniques sanguins positifs et un pH veineux de 7,2. La glycémie reste pourtant absente du champ structuré après extraction.
+
+> **Démonstration pédagogique sans validation clinique.** Ce cas a été sélectionné après plusieurs essais. La concordance observée sur ce seul cas ne permet pas de mesurer la précision diagnostique du système.
+
+### Source du cas
+
+Creighton Kellogg et Louis C. Haenel IV, [The Relationship Between COVID-19 and the Development of Diabetic Ketoacidosis and New-Onset Type 1 Diabetes Mellitus](https://doi.org/10.7759/cureus.60711), *Cureus*, 2024, 16(5), e60711. [Texte intégral et tableaux 1 et 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC11186703/) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/38903308/) · [Licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+La vignette est une adaptation française abrégée et anonymisée de l’observation publiée. L’âge est présenté par tranche et le récit s’arrête aux bilans initiaux, avant le traitement.
+
+### Conditions de l’essai
+
+La [version stable du pipeline](https://github.com/gabrielle-caneval/meddiag-ia-portfolio/tree/fafcbd79ec25180d553c8572e664b507e4871a1e) a été utilisée avec Qwen 3.5 2B dans LM Studio via un adaptateur local. Les deux analyses et l’arbitrage utilisent le même modèle. L’adaptateur impose le format JSON et laisse le choix du diagnostic au modèle. Pour raccourcir les attentes, l’interface rejoue les réponses enregistrées lors de l’essai, sans modification.
 
 ## Fonctionnement
 
-1. Saisie d’un cas fictif et structuration de l’entrée.
+1. Saisie d’une vignette pédagogique et structuration de l’entrée.
 2. Préparation du contexte et analyse préliminaire de ses limites.
 3. Deux appels LLM en parallèle, suivis d’un troisième appel d’arbitrage.
 4. Affichage pédagogique des hypothèses, citations vérifiées et relecture simulée.
 
-Le parcours pédagogique est activé par défaut. [Corrections, contrôles et limites détaillés](docs/demo-review.md).
+Le parcours pédagogique est activé par défaut. [Revue technique du scénario fictif initial](docs/demo-review.md).
 
 La sélection infirmier/médecin et la validation sont des états de l’interface : elles ne constituent ni une authentification ni un contrôle d’autorisation serveur. Les résultats ne sont pas validés cliniquement. Le nouveau parcours ne présente aucun score ni prescription. Les fonctions historiques restent non validées et sont distinguées dans la documentation.
 
 ## Lancement local
 
-Python 3.10+ et Node.js 20.9+ sont requis.
+La configuration par défaut utilise Groq. L’adaptateur local de la vidéo est externe au dépôt. Python 3.10+ et Node.js 20.9+ sont requis.
 
 ```sh
 python3 -m venv .venv
@@ -39,21 +65,13 @@ Ouvrir http://localhost:3000. API : http://localhost:8000/docs. Les appels néce
 
 ## Périmètre et limites
 
-- Démonstration uniquement avec des cas fictifs, sans données personnelles.
+- Utiliser uniquement des cas fictifs ou des vignettes publiées et anonymisées dont la réutilisation est autorisée. Ne saisir aucune donnée personnelle.
 - Aucun usage clinique, aucune garantie diagnostique ou conformité HDS revendiqués.
-- L’application envoie les entrées soumises aux modèles externes Groq. Elle ne contient pas de mécanisme de pseudonymisation ni de journal d’audit.
+- Par défaut, l’application envoie les entrées aux modèles externes de Groq. Elle ne contient pas de mécanisme de pseudonymisation ni de journal d’audit.
 - La validation humaine n’est pas imposée par le backend ; le prototype ne doit pas être exposé publiquement avec une clé API.
 - La lecture vocale et la caméra dépendent des permissions et capacités du navigateur. L’analyse d’images nécessite un modèle compatible configuré avec MEDDIAG_VISION_MODEL ; elle est désactivée par défaut. Les PDF ne sont pas convertis en images.
 - Les exports sont des sorties de démonstration, pas des documents médicaux officiels.
 - Aucun modèle n’est entraîné dans ce dépôt. La disponibilité des identifiants de modèles doit être vérifiée auprès du fournisseur.
-
-## Démonstration vidéo
-
-[![Voir la démonstration MedDiag](docs/media/meddiag-demo.png)](docs/media/meddiag-demo.mp4)
-
-[Lire ou télécharger la vidéo MP4 (54 secondes)](docs/media/meddiag-demo.mp4).
-
-Enregistrement de l’interface réelle avec Caneval Gabrielle comme nom de démonstration et un patient fictif. Les réponses du cas de pneumonie ont réellement été obtenues via Groq puis rejouées sans modification pendant la capture. Il montre la collecte, la structuration, les résultats, la transmission locale du dossier et sa relecture pédagogique simulée. Les citations sont contrôlées par rapport au texte saisi ; les hypothèses ne sont pas des conclusions médicales. Vidéo muette avec explications incrustées, [sous-titres français](docs/media/meddiag-demo.fr.vtt) et [description du parcours](docs/demo-video.md).
 
 ## Vérification technique
 
