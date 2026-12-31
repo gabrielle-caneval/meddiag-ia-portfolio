@@ -1,40 +1,71 @@
 {
-  "scope": "Single guided fictional demonstration, not a clinical evaluation or benchmark",
-  "recorded_at": "2026-10-29T18:59:56.832121+00:00",
-  "source_run_sha256": "b085ff2b357fdc461ee7ad526c1b0459e5777ea6b2bc2c0a61050db4b4803bcb",
+  "scope": "Une exécution sélectionnée à des fins pédagogiques, sans validation clinique.",
+  "stable_revision": "fafcbd79ec25180d553c8572e664b507e4871a1e",
+  "publication": {
+    "authors": [
+      "Creighton Kellogg",
+      "Louis C. Haenel IV"
+    ],
+    "journal": "Cureus 16(5), 2024, e60711",
+    "doi": "https://doi.org/10.7759/cureus.60711",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11186703/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Vignette française abrégée et anonymisée. Présentation du cas et tableaux 1 et 2."
+  },
+  "run_started_at": "2026-12-30T18:11:59.604307+00:00",
+  "model": "Qwen 3.5 2B · LM Studio",
   "models_returned": [
-    "openai/gpt-oss-120b",
-    "openai/gpt-oss-20b",
-    "openai/gpt-oss-20b",
-    "openai/gpt-oss-20b",
-    "openai/gpt-oss-120b",
-    "openai/gpt-oss-20b",
-    "openai/gpt-oss-120b"
+    "qwen/qwen3.5-2b:2",
+    "qwen/qwen3.5-2b:2",
+    "qwen/qwen3.5-2b:2",
+    "qwen/qwen3.5-2b:2",
+    "qwen/qwen3.5-2b:2",
+    "qwen/qwen3.5-2b:2",
+    "qwen/qwen3.5-2b:2",
+    "qwen/qwen3.5-2b:2"
   ],
-  "source_text": "Vignette entièrement fictive pour un test logiciel. Adulte de 42 ans, toux productive depuis quatre jours, fièvre à 39 °C, essoufflement et douleur thoracique droite augmentée par l’inspiration. Crépitants localisés à la base droite. Radiographie : foyer de condensation alvéolaire basal droit. Pas d’antécédent respiratoire connu. Compléments fictifs du scénario de démonstration : fréquence respiratoire 32/min, saturation 88 % à l’air ambiant, fréquence cardiaque 96/min, tension 115/75 mmHg, patient conscient et orienté. Pas de cancer connu, immobilisation récente, chirurgie récente ni antécédent thromboembolique. Antigène pneumococcique urinaire positif. Il s’agit d’un cas pédagogique complet, pas d’un cas de benchmark.",
+  "source_text": "Un homme d’une vingtaine d’années sans antécédent médical connu présente une polyurie avec nycturie, une polydipsie, un amaigrissement et une fatigue. Le bilan initial révèle une glycémie à 545 mg/dL, une glycosurie et une cétonurie importante. Aux urgences, la glycémie est à 380 mg/dL, les corps cétoniques sanguins sont positifs, le pH veineux est à 7,2 et le trou anionique à 24 mmol/L.",
   "displayed_result": {
     "hypotheses": [
       {
-        "diagnostic": "pneumonie bactérienne pneumocoque",
+        "diagnostic": "Acidocétose diabétique",
         "evidence_quotes": [
-          "Adulte de 42 ans, toux productive depuis quatre jours, fièvre à 39 °C, essoufflement et douleur thoracique droite augmentée par l’inspiration.",
-          "Crépitants localisés à la base droite.",
-          "Radiographie : foyer de condensation alvéolaire basal droit.",
-          "Antigène pneumococcique urinaire positif."
+          "Le bilan initial révèle une glycémie à 545 mg/dL, une glycosurie et une cétonurie importante.",
+          "Aux urgences, la glycémie est à 380 mg/dL, les corps cétoniques sanguins sont positifs, le pH veineux est à 7,2 et le trou anionique à 24 mmol/L."
         ],
         "rang": 1
       }
     ],
     "educational": true,
-    "source_text": "Vignette entièrement fictive pour un test logiciel. Adulte de 42 ans, toux productive depuis quatre jours, fièvre à 39 °C, essoufflement et douleur thoracique droite augmentée par l’inspiration. Crépitants localisés à la base droite. Radiographie : foyer de condensation alvéolaire basal droit. Pas d’antécédent respiratoire connu. Compléments fictifs du scénario de démonstration : fréquence respiratoire 32/min, saturation 88 % à l’air ambiant, fréquence cardiaque 96/min, tension 115/75 mmHg, patient conscient et orienté. Pas de cancer connu, immobilisation récente, chirurgie récente ni antécédent thromboembolique. Antigène pneumococcique urinaire positif. Il s’agit d’un cas pédagogique complet, pas d’un cas de benchmark."
+    "source_text": "Un homme d’une vingtaine d’années sans antécédent médical connu présente une polyurie avec nycturie, une polydipsie, un amaigrissement et une fatigue. Le bilan initial révèle une glycémie à 545 mg/dL, une glycosurie et une cétonurie importante. Aux urgences, la glycémie est à 380 mg/dL, les corps cétoniques sanguins sont positifs, le pH veineux est à 7,2 et le trou anionique à 24 mmol/L."
   },
-  "verification": "Schema, source passage integrity and replay identity checked; medical validity not established",
+  "evidence_ids": [
+    2,
+    3
+  ],
+  "reference_for_comparison_only": "Acidocétose diabétique sans coma",
+  "playback": "Rejeu des réponses HTTP à requêtes identiques dans React, délais raccourcis",
+  "local_http_records_sha256": {
+    "generate": "6020d70f1acaa80fb535527513bdd1e2d9871b9cc6832705d80070a4bd4a4c64",
+    "extract": "0f0749d18b899fbba909c89b04087551e227c47bc406396b22cecb2dc19ef338",
+    "run": "a2b55b08429f5fc8ac38a7d96609f7dfce7ddc8c74784d57fbc624cdc5183fa2"
+  },
   "code_sha256": {
     "pipeline/educational.py": "9c0b20bdcfa2df9486cdbddbb51155bb6bcac0ad61c1542a62a6de9027d5ae81",
     "pipeline/nodes.py": "4a2f276ceebe9246017fbf505b5979e93cd116ea8320a5dd47bd28d42f08ba2f"
   },
   "media": {
-    "duration_seconds": 53.76,
-    "sha256": "5af9f88b410ab51ca098d41890aa2bdc77f4ee016103aa1ce28e16ac4cdd830f"
+    "duration_seconds": 125.12,
+    "sha256": "2774fc5e5d390e12fc7700d9e5dd71a87f32901d38216745b189c1da5465cae5",
+    "captions": 33,
+    "files_sha256": {
+      "captures/meddiag-analyse.png": "3c42f3d123c43f21451dc08c25030be10c34c6e17b06664b3e0a110e375524b6",
+      "captures/meddiag-comparaison.png": "81f293c9881ac03b58c75750eeb6e17223de405c1ad4acaec24b754a12a09362",
+      "captures/meddiag-saisie.png": "a60f4ce2d05f21e07dab129a8528d19fc37f57230f2ebb357b53c3d79f6539fe",
+      "meddiag-demo.fr.vtt": "47d0ed47e4980b59ba7c5bfe75c094b211bde9b118e046e730b032be2a40027f",
+      "meddiag-demo.mp4": "2774fc5e5d390e12fc7700d9e5dd71a87f32901d38216745b189c1da5465cae5",
+      "meddiag-demo.png": "43bea29a7a6b7111804b188795ce463ab608295439255be9337774cc3441656b",
+      "meddiag-demo.webp": "4fb48a3d0c11a71cbd07baa451fbeb6495569838f137c24ae48db701d0826738"
+    }
   }
 }

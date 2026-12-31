@@ -4,9 +4,9 @@ Prototype pédagogique de Gabrielle Caneval. À partir d’une anamnèse, MedDia
 
 ## Démonstration vidéo
 
-[![Voir la démonstration de MedDiag IA, de l’anamnèse à l’arbitrage des deux analyses](https://www.gabriellecaneval.fr/images/meddiag-demo.png)](https://www.gabriellecaneval.fr/media/meddiag-demo.mp4)
+[![Voir la démonstration de MedDiag IA, de l’anamnèse à l’arbitrage des deux analyses](docs/media/meddiag-demo.png)](https://www.gabriellecaneval.fr/media/meddiag-demo.mp4)
 
-[**Voir la vidéo · 2 min 05**](https://www.gabriellecaneval.fr/media/meddiag-demo.mp4) · [Sous-titres français](https://www.gabriellecaneval.fr/media/meddiag-demo.fr.vtt) · [Fiche du projet](https://www.gabriellecaneval.fr/#meddiag)
+[**Voir la vidéo · 2 min 05**](https://www.gabriellecaneval.fr/media/meddiag-demo.mp4) · [MP4 dans le dépôt](docs/media/meddiag-demo.mp4) · [Sous-titres français](docs/media/meddiag-demo.fr.vtt) · [Parcours en images](docs/demo-video.md) · [Portfolio](https://www.gabriellecaneval.fr/#meddiag)
 
 Gabrielle Caneval saisit les symptômes et les deux premiers bilans d’un patient sous identifiant fictif. Le diagnostic de référence et le titre de l’article sont absents de la saisie. La vidéo suit l’extraction des données, les deux analyses en parallèle, l’arbitrage et la vérification des citations. Elle se termine par une relecture simulée et une comparaison avec la publication.
 
@@ -35,9 +35,9 @@ La [version stable du pipeline](https://github.com/gabrielle-caneval/meddiag-ia-
 3. Deux appels LLM en parallèle, suivis d’un troisième appel d’arbitrage.
 4. Affichage pédagogique des hypothèses, citations vérifiées et relecture simulée.
 
-Le parcours pédagogique est activé par défaut. [Revue technique du scénario fictif initial](docs/demo-review.md).
+Le parcours pédagogique est activé par défaut. [Contrôles et limites de la démonstration](docs/demo-review.md) · [Saisie, résultat et empreintes des fichiers](docs/demo-provenance.json).
 
-La sélection infirmier/médecin et la validation sont des états de l’interface : elles ne constituent ni une authentification ni un contrôle d’autorisation serveur. Les résultats ne sont pas validés cliniquement. Le nouveau parcours ne présente aucun score ni prescription. Les fonctions historiques restent non validées et sont distinguées dans la documentation.
+Le changement de rôle et la relecture sont simulés dans le navigateur, sans authentification ni contrôle des autorisations côté serveur. Le résultat pédagogique ne présente aucun score ni prescription.
 
 ## Lancement local
 
@@ -52,7 +52,7 @@ cp .env.example .env
 uvicorn main:app --reload --port 8000
 ```
 
-Dans un second terminal :
+Lancer ensuite le frontend dans un second terminal.
 
 ```sh
 cd frontend
@@ -61,15 +61,15 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Ouvrir http://localhost:3000. API : http://localhost:8000/docs. Les appels nécessitent une clé Groq valide et des modèles accessibles sur le compte utilisé. Ils peuvent consommer le quota de ce compte.
+Ouvrir [l’interface](http://localhost:3000) ou [la documentation de l’API](http://localhost:8000/docs). Les appels nécessitent une clé Groq valide et des modèles accessibles sur le compte utilisé. Ils peuvent consommer le quota de ce compte.
 
 ## Périmètre et limites
 
 - Utiliser uniquement des cas fictifs ou des vignettes publiées et anonymisées dont la réutilisation est autorisée. Ne saisir aucune donnée personnelle.
 - Aucun usage clinique, aucune garantie diagnostique ou conformité HDS revendiqués.
 - Par défaut, l’application envoie les entrées aux modèles externes de Groq. Elle ne contient pas de mécanisme de pseudonymisation ni de journal d’audit.
-- La validation humaine n’est pas imposée par le backend ; le prototype ne doit pas être exposé publiquement avec une clé API.
-- La lecture vocale et la caméra dépendent des permissions et capacités du navigateur. L’analyse d’images nécessite un modèle compatible configuré avec MEDDIAG_VISION_MODEL ; elle est désactivée par défaut. Les PDF ne sont pas convertis en images.
+- Le serveur n’impose aucune validation humaine. Ne pas exposer publiquement le prototype avec une clé API.
+- La lecture vocale et la caméra dépendent des permissions et capacités du navigateur. L’analyse d’images nécessite un modèle compatible configuré avec `MEDDIAG_VISION_MODEL`. Elle est désactivée par défaut. Les PDF ne sont pas convertis en images.
 - Les exports sont des sorties de démonstration, pas des documents médicaux officiels.
 - Aucun modèle n’est entraîné dans ce dépôt. La disponibilité des identifiants de modèles doit être vérifiée auprès du fournisseur.
 
@@ -79,4 +79,4 @@ Ouvrir http://localhost:3000. API : http://localhost:8000/docs. Les appels néce
 
 ## Droits
 
-Code consultable, tous droits réservés. Voir [LICENSE](LICENSE).
+Code consultable, tous droits réservés. Voir [LICENSE](LICENSE). La licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) indiquée ci-dessus concerne l’observation clinique publiée.
